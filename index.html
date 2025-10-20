@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nour Challouf | Electronics and Communication Systems Engineer</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #f8f9fa;
+            --dark: #343a40;
+            --gray: #6c757d;
+            --purple: #9b59b6;
+            --green: #2ecc71;
+            --orange: #e67e22;
+            --yellow: #f1c40f;
+            --teal: #1abc9c;
+            --pink: #e84393;
+        }
+
+        body {
+            background: linear-gradient(135deg, #87CEEB 0%, #1E3A8A 100%);
+            color: white;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            padding: 2rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+        }
+
+        header.scrolled {
+            padding: 1rem 0;
+            background: rgba(255, 255, 255, 0.98);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .logo span {
+            color: var(--secondary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--secondary);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--dark);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 10rem 0 5rem;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-text h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+            color: white;
+        }
+
+        .hero-text h1 span {
+            color: #FFD700;
+        }
+
+        .hero-text .subtitle {
+            font-size: 1.5rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-text p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .highlight {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            color: white;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .btn {
+            padding: 0.8rem 1.8rem;
+            border-radius: 30px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: var(--secondary);
+            color: white;
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.4);
+        }
+
+        .btn-primary:hover {
+            background: #2980b9;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(52, 152, 219, 0.6);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-3px);
+        }
+
+        /* Robot Section */
+        .robot-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .robot {
+            width: 400px;
+            height: 400px;
+            background: url('assets/img/robot.png') center/contain no-repeat;
+            filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.5));
+            transition: all 0.5s ease;
+            cursor: pointer;
+        }
+
+        .robot:hover {
+            transform: scale(1.05);
+            filter: drop-shadow(0 0 25px rgba(255, 215, 0, 0.7));
+        }
+
+        .robot-message {
+            position: absolute;
+            bottom: -80px;
+            background: white;
+            color: var(--dark);
+            padding: 10px 20px;
+            border-radius: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            font-weight: 600;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.5s;
+            max-width: 200px;
+            text-align: center;
+            z-index: 10;
+        }
+
+        .robot-message.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        /* Sections */
+        section {
+            padding: 5rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+            color: white;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: white;
+            border-radius: 2px;
+        }
+
+        .section-title p {
+            color: rgba(255, 255, 255, 0.9);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Skills Section */
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .skill-category {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 2rem;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: transform 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .skill-category:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .skill-category h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .skill-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .skill {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 0.5rem 1rem;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            transition: all 0.3s;
+        }
+
+        .skill:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.05);
+        }
+
+        /* Projects Section */
+        .projects-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: transform 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .project-img {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 3rem;
+            position: relative;
+        }
+
+        .project-img::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        .project-content {
+            padding: 1.5rem;
+        }
+
+        .project-content h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: white;
+        }
+
+        .project-content p {
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .project-tag {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 0.3rem 0.7rem;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        /* Associative Life Section */
+        .associative-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .associative-card {
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: transform 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .associative-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .associative-img {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 3rem;
+            position: relative;
+        }
+
+        .associative-img::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        .associative-content {
+            padding: 1.5rem;
+        }
+
+        .associative-content h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: white;
+        }
+
+        .associative-content p {
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+
+        /* Contact Section */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3rem;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.2rem;
+            color: white;
+            transition: all 0.3s;
+        }
+
+        .contact-item:hover .contact-icon {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.1);
+        }
+
+        .contact-item h3 {
+            margin-bottom: 0.3rem;
+            color: white;
+        }
+
+        .contact-item p {
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(0, 0, 0, 0.1);
+            padding: 3rem 0;
+            text-align: center;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .social-link {
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .social-link:hover {
+            background: white;
+            color: var(--secondary);
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .robot-container {
+                order: -1;
+            }
+
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: rgba(255, 255, 255, 0.98);
+                flex-direction: column;
+                padding: 2rem;
+                text-align: center;
+                box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .menu-btn {
+                display: block;
+            }
+
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+
+            .cta-buttons {
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+
+            .robot {
+                width: 300px;
+                height: 300px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero-text h1 {
+                font-size: 2rem;
+            }
+
+            .btn {
+                padding: 0.7rem 1.5rem;
+                font-size: 0.9rem;
+            }
+
+            .robot {
+                width: 250px;
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header id="header">
+        <div class="container">
+            <nav>
+                <div class="logo">NOUR <span>CHALLOUF</span></div>
+                <div class="nav-links">
+                    <a href="#home">Home</a>
+                    <a href="#about">About</a>
+                    <a href="#skills">Skills</a>
+                    <a href="#projects">Projects</a>
+                    <a href="#associative">Associative Life</a>
+                    <a href="#contact">Contact</a>
+                </div>
+                <button class="menu-btn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>Nour <span>Challouf</span></h1>
+                    <div class="subtitle">Electronics and Communication Systems Engineering Student</div>
+                    <p>Specialized in <span class="highlight">embedded systems</span>, passionate about <span class="highlight">IoT</span>, <span class="highlight">AI</span> and <span class="highlight">robotics</span>.</p>
+                    <div class="cta-buttons">
+                        <a href="#projects" class="btn btn-primary">
+                            <i class="fas fa-rocket"></i> Explore my projects
+                        </a>
+                        <a href="#contact" class="btn btn-secondary">
+                            <i class="fas fa-paper-plane"></i> Contact me
+                        </a>
+                    </div>
+                </div>
+                <div class="robot-container">
+                    <div class="robot"></div>
+                    <div class="robot-message" id="robotMessage">Hi! I'm your robot assistant! 👋</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>About Me</h2>
+                <p>Discover my background, passions and professional aspirations</p>
+            </div>
+            <div class="about-content">
+                <div class="skills-container">
+                    <div class="skill-category">
+                        <h3><i class="fas fa-graduation-cap"></i> Education</h3>
+                        <p>Electronics of Communications Systems Engineering Student at National School of Electronics and Telecommunications of Sfax (ENET'Com)</p>
+                    </div>
+                    <div class="skill-category">
+                        <h3><i class="fas fa-briefcase"></i> Experience</h3>
+                        <p>Hands-on experience in embedded systems, IoT, and automation through projects and internships.</p>
+                    </div>
+                    <div class="skill-category">
+                        <h3><i class="fas fa-rocket"></i> Vision</h3>
+                        <p>Contribute to technological innovation by combining embedded systems, IoT and artificial intelligence.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+        <div class="container">
+            <div class="section-title">
+                <h2>My Skills</h2>
+                <p>An overview of my technical and professional areas of expertise</p>
+            </div>
+            <div class="skills-container">
+                <div class="skill-category">
+                    <h3><i class="fas fa-microchip"></i> Programming</h3>
+                    <div class="skill-list">
+                        <div class="skill">C/C++</div>
+                        <div class="skill">Java</div>
+                        <div class="skill">Python</div>
+                        <div class="skill">Dart</div>
+                        <div class="skill">HTML</div>
+                        <div class="skill">VHDL</div>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3><i class="fas fa-robot"></i> Embedded & IoT</h3>
+                    <div class="skill-list">
+                        <div class="skill">Arduino</div>
+                        <div class="skill">STM32</div>
+                        <div class="skill">Raspberry Pi</div>
+                        <div class="skill">CAN/LIN Bus</div>
+                        <div class="skill">ECU Communication</div>
+                        <div class="skill">System Integration</div>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3><i class="fas fa-brain"></i> AI & Technologies</h3>
+                    <div class="skill-list">
+                        <div class="skill">Facial Recognition</div>
+                        <div class="skill">YOLOv8</div>
+                        <div class="skill">Obstacle Detection</div>
+                        <div class="skill">Flutter</div>
+                        <div class="skill">Firebase</div>
+                        <div class="skill">Jenkins</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+        <div class="container">
+            <div class="section-title">
+                <h2>My Projects</h2>
+                <p>Discover some of my recent projects in embedded systems and IoT</p>
+            </div>
+            <div class="projects-container">
+                <div class="project-card">
+                    <div class="project-img" style="background-image: url('assets/img/4cb0b70b-88fc-4b53-82b9-9026d56dc9ae.jpg');">
+                        <!-- Replace with your actual project image -->
+                    </div>
+                    <div class="project-content">
+                        <h3>Automotive Body Controller Integration & Testing</h3>
+                        <p>Implemented and tested vehicle lighting controls on a CAN/LIN network prototype, programming button interfaces and configuring ECU communication using DBC files.</p>
+                        <div class="project-tags">
+                            <div class="project-tag">ECU Communication</div>
+                            <div class="project-tag">CAN Bus</div>
+                            <div class="project-tag">LIN Bus</div>
+                            <div class="project-tag">DBC Files</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-img" style="background-image: url('assets/img/2e845753-deaf-4759-8e1f-6754c26f5bdb.jpg');">
+                        <!-- Replace with your actual project image -->
+                    </div>
+                    <div class="project-content">
+                        <h3>Automation of LLT for Payment Terminals via Jenkins-Telnet</h3>
+                        <p>Automated SDK file transfers to Ingenico terminals using Python GUI scripting, integrated into Jenkins for continuous deployment.</p>
+                        <div class="project-tags">
+                            <div class="project-tag">Python</div>
+                            <div class="project-tag">Automation</div>
+                            <div class="project-tag">Jenkins</div>
+                            <div class="project-tag">CI/CD</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-img" style="background-image: url('assets/img/b47c259d-fb52-44f6-a63d-72fbc7164183.jpg');">
+                        <!-- Replace with your actual project image -->
+                    </div>
+                    <div class="project-content">
+                        <h3>Smart School Bus System</h3>
+                        <p>Developed a smart school bus system using Raspberry Pi for facial recognition and obstacle detection. </p>
+                        <div class="project-tags">
+                            <div class="project-tag">Raspberry Pi</div>
+                            <div class="project-tag">Facial Recognition</div>
+                            <div class="project-tag">YOLOv8</div>
+                            <div class="project-tag">Flutter</div>
+                            <div class="project-tag">Firebase</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-img" style="background-image: url('assets/img/djagora.png');">
+                        <!-- Replace with your actual project image -->
+                    </div>
+                    <div class="project-content">
+                        <h3>Full-Stack Platform Development</h3>
+                        <p>Developed a full-stack platform using Angular and NestJS with authentication, project/session management, and task tracking.</p>
+                        <div class="project-tags">
+                            <div class="project-tag">Angular</div>
+                            <div class="project-tag">NestJS</div>
+                            <div class="project-tag">Node.js</div>
+                            <div class="project-tag">MongoDB</div>
+                        </div>
+                    </div>
+                </div>
+                 <div class="project-card">
+                    <div class="project-img" style="background-image: url('assets/img/mob.png');">
+                        <!-- Replace with your actual project image -->
+                    </div>
+                    <div class="project-content">
+                        <h3>Mobile Application</h3>
+                        <p>Built a Flutter mobile app enabling parents to register children and track the bus in real time via GPS and Firebase.</p>
+                        <div class="project-tags">
+                            <div class="project-tag">Python</div>
+                            <div class="project-tag">Automation</div>
+                            <div class="project-tag">Jenkins</div>
+                            <div class="project-tag">CI/CD</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Associative Life Section -->
+    <section id="associative">
+        <div class="container">
+            <div class="section-title">
+                <h2>Associative Life</h2>
+                <p>My involvement in student associations and extracurricular activities</p>
+            </div>
+            <div class="associative-container">
+                <div class="associative-card">
+                    <div class="associative-img" style="background-image: url('assets/img/7dbfe1ee-ff12-4910-abc2-91b13af2e248.jpg');">
+                        <!-- Replace with your actual IEEE photo -->
+                    </div>
+                    <div class="associative-content">
+                        <h3>IEEE ENET'Com Student Branch</h3>
+                        <p>Being part of the organizing committee for IEEE ENET'Com Student Branch, I have been involved in various events and activities, including workshops, conferences, and hackathons.</p>
+                    </div>
+                </div>
+                <div class="associative-card">
+                    <div class="associative-img" style="background-image: url('assets/img/09124df5-844e-4dbc-abac-dda5312bd15d.jpg');">
+                        <!-- Replace with your actual robotics club photo -->
+                    </div>
+                    <div class="associative-content">
+                        <h3>Robotics Club</h3>
+                        <p> Participated in IEEE R8 Robot Championship 2024 in Malta. .</p>
+                    </div>
+                </div>
+                <div class="associative-card">
+                    <div class="associative-img" style="background-image: url('assets/img/f0f1582f-9aba-4f21-962b-cd59d133d14f.jpg');">
+                        <!-- Replace with your actual workshop photo -->
+                    </div>
+                    <div class="associative-content">
+                        <h3>Programming Workshops</h3>
+                        <p>Organizing and conducting programming workshops for fellow students to share knowledge and promote technical skills development.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>Contact Me</h2>
+                <p>Feel free to contact me to discuss projects or collaboration opportunities</p>
+            </div>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div>
+                            <h3>Email</h3>
+                            <p>challoufnour@ieee.org</p>
+                            <p>challoufnour@yahoo.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div>
+                            <h3>Phone</h3>
+                            <p>+216 28-027-565</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div>
+                            <h3>Location</h3>
+                            <p>Sidi Mansour Kim7, Sfax, Tunisia</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fab fa-linkedin"></i>
+                        </div>
+                        <div>
+                            <h3>LinkedIn</h3>
+                            <p>linkedin.com/in/nour-challouf-5b05972a4</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="social-links">
+                <a href="https://www.linkedin.com/in/nour-challouf-5b05972a4/" class="social-link">
+                    <i class="fab fa-linkedin-in"></i>
+                </a>
+                <a href="https://github.com/NourChallouf1" class="social-link">
+                    <i class="fab fa-github"></i>
+                </a>
+                <a href="mailto:challoufnour@yahoo.com" class="social-link">
+                    <i class="fas fa-envelope"></i>
+                </a>
+            </div>
+            <p class="copyright">© 2023 Nour Challouf. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Robot interaction
+        const robot = document.querySelector('.robot');
+        const robotMessage = document.getElementById('robotMessage');
+
+        robot.addEventListener('click', () => {
+            robotMessage.classList.add('show');
+            setTimeout(() => {
+                robotMessage.classList.remove('show');
+            }, 3000);
+        });
+
+        // Show robot message on page load
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                robotMessage.textContent = "Explore my profile 😊";
+                robotMessage.classList.add('show');
+                
+                setTimeout(() => {
+                    robotMessage.classList.remove('show');
+                    
+                    setTimeout(() => {
+                        robotMessage.textContent = "👍 Check out my projects";
+                        robotMessage.classList.add('show');
+                        
+                        setTimeout(() => {
+                            robotMessage.classList.remove('show');
+                        }, 3000);
+                    }, 1000);
+                }, 3000);
+            }, 1000);
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Mobile menu toggle
+        const menuBtn = document.querySelector('.menu-btn');
+        const navLinks = document.querySelector('.nav-links');
+        const header = document.getElementById('header');
+
+        menuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+    </script>
+</body>
+</html>
